@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8">
+    <title>Happy Birthday Surprise!</title>
+
+    <!-- Preload Critical Images for Faster Display -->
+    <link rel="preload" as="image" href="images/flowers1.png">
+    <link rel="preload" as="image" href="images/teddy1.png">
+    <link rel="preload" as="image" href="images/cake1.png">
+    <link rel="preload" as="image" href="images/ring1.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Defer Script Load -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Audio element (Source will be loaded dynamically, keep birthday.mp3 in root folder) -->
+    <audio id="bg-music" loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Global container for dynamic background elements (confetti, hearts, fireworks) -->
+    <div id="effects-container"></div>
+    <!-- ========================================== -->
+    <!-- ========================================== -->
+<!-- ========================================== -->
+<!-- SECTION 1: COUNTDOWN SECTION -->
+<!-- ========================================== -->
+<section id="sec-countdown" class="section">
+    <div class="countdown-bg-glow"></div>
+
+    <div class="glass-card">
+        <h2 class="title">Surprise Unlocks In</h2>
+        
+        <!-- Big 5 Second Animated Timer Display -->
+        <div id="countdown-timer" class="big-timer-box">
+            <span id="big-number">5</span>
+        </div>
+
+        <button id="btn-unlock" class="btn-glass glow-effect" disabled>
+            🔒 Unlocking Soon...
+        </button>
+    </div>
+</section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: WELCOME PAGE -->
+    <!-- ========================================== -->
+    <section id="sec-welcome" class="section hidden">
+
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="sec-video">
+            <source src="images/bg-welcome.mp4" type="video/mp4">
+        </video>
+
+        <!-- Background decorative elements -->
+        <div class="stars-container" id="stars-bg"></div>
+        <div class="balloons-container" id="welcome-balloons"></div>
+        
+        <!-- Glassmorphism Card -->
+        <div class="glass-card welcome-card">
+            <h1 class="receiver-name title-font">Anne</h1>
+            <div class="typewriter-container">
+                <p id="welcome-text" class="text-font">I planned a little digital surprise just for you. Are you ready?</p><span class="cursor">|</span>
+            </div>
+            <p class="sender-info text-font">With love, <span class="sender-name">Rabi</span></p>
+            <button id="btn-start" class="btn-glass">Start Surprise ✨</button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: 3D GIFT PAGE -->
+    <!-- ========================================== -->
+    <section id="sec-gift" class="section hidden">
+        <div class="glass-card full-transparent text-center">
+            <h2 class="title-font bounce-text">Tap the Gift! 🎁</h2>
+            <p class="text-font text-white">Make sure your volume is up 🔊</p>
+            
+            <!-- 3D CSS Gift Box -->
+            <div class="scene">
+                <div class="gift-box" id="the-gift">
+                    <div class="gift-lid">
+                        <div class="lid-face lid-top"></div>
+                        <div class="lid-face lid-front"></div>
+                        <div class="lid-face lid-back"></div>
+                        <div class="lid-face lid-left"></div>
+                        <div class="lid-face lid-right"></div>
+                    </div>
+                    <div class="gift-body">
+                        <div class="body-face body-front"></div>
+                        <div class="body-face body-back"></div>
+                        <div class="body-face body-left"></div>
+                        <div class="body-face body-right"></div>
+                        <div class="body-face body-bottom"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="btn-to-selection" class="btn-glass hidden mt-20">See What's Inside ➔</button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: GIFT SELECTION -->
+    <!-- ========================================== -->
+    <section id="sec-selection" class="section hidden">
+        <div class="glass-card large-card">
+            <h2 class="title-font text-center mb-20">Choose a Gift 💝</h2>
+            
+            <!-- Gift Cards Grid -->
+            <div class="gift-grid">
+                <div class="gift-card" data-gift="flowers">
+                    <div class="icon">💐</div>
+                    <p>Flowers</p>
+                </div>
+                <div class="gift-card" data-gift="teddy">
+                    <div class="icon">🧸</div>
+                    <p>Teddy</p>
+                </div>
+                <div class="gift-card" data-gift="cake">
+                    <div class="icon">🎂</div>
+                    <p>Cake</p>
+                </div>
+                <div class="gift-card" data-gift="ring">
+                    <div class="icon">💍</div>
+                    <p>Ring</p>
+                </div>
+            </div>
+
+            <!-- Display Area for Selected Image -->
+            <div id="gift-display" class="hidden">
+                <img id="gift-image" src="" alt="Selected Gift">
+            </div>
+            <p id="selection-error" style="color: #ff4d4d; font-weight: bold; margin-bottom: 12px; display: none; text-align: center;">
+                ⚠️ Please select at least one gift to continue!
+            </p>
+
+            <div class="text-center mt-20">
+                <button id="btn-to-wishes" class="btn-glass">Continue ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 4: BIRTHDAY WISHES & SLIDESHOW -->
+    <!-- ========================================== -->
+    <section id="sec-wishes" class="section hidden">
+        <div class="wishes-layout">
+            <!-- Glass card for text -->
+            <div class="glass-card wishes-text-card">
+                <h2 class="title-font text-highlight">Happy Birthday!</h2>
+                <p class="text-font text-white" id="wishes-paragraph"></p>
+                <button id="btn-to-special" class="btn-glass mt-20">Open Special Gift 💌</button>
+            </div>
+
+            <!-- Glass card for Image Slideshow -->
+            <div class="glass-card slideshow-card">
+                <div class="slideshow-container">
+                    <img id="slideshow-img" src="" alt="Memories">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: SPECIAL LETTER -->
+<section id="sec-letter" class="section hidden">
+    <div class="letter-container">
+        
+        <!-- Left Side: Interactive Envelope Box -->
+        <div class="envelope-wrapper">
+            <div id="envelope" class="envelope-box">
+                <div class="envelope-icon">✉️</div>
+                <h3>Special Letter</h3>
+                <p class="tap-hint">Tap to Open Letter ✨</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Clean Letter Content -->
+        <div id="letter-card" class="letter-card hidden">
+            <h2 class="letter-title">For You ❤️</h2>
+            <div id="special-letter-text" class="letter-body"></div>
+        </div>
+
+    </div>
+
+    <!-- Button place outside letter card -->
+    <button id="btn-to-finale" class="btn-glass btn-next-finale hidden">
+        Tap to Next ➔ 🎉
+    </button>
+</section>
+
+   <!-- ========================================== -->
+<!-- SECTION 6: GRAND FINALE -->
+<!-- ========================================== -->
+<section id="sec-finale" class="section hidden">
+    <div class="glass-card finale-card">
+        
+        <!-- TOP PROFILE PICTURE WITH CORNER BELL BADGE -->
+        <div class="top-profile-container">
+    <div class="profile-pic-wrapper">
+        <img src="images/profile.jpg" alt="Profile" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Zaifi+MK&background=ff4757&color=fff'">
+    </div>
+
+    <!-- Bell Icon with Separate Overlay Badge -->
+    <div class="bell-corner-wrapper">
+        <div class="bell-circle">
+            <span class="bell-icon">🔔</span>
+        </div>
+        <span class="badge-pill">99+</span>
+    </div>
+</div>
+
+        <h1 class="finale-title">Have the Best Year Ahead! 🎂✨</h1>
+        <p class="finale-sub">May your year be filled with endless smiles, laughter, and success!</p>
+        
+        <div class="finale-hearts">💖 ✨ 🎉 🌸 💖</div>
+
+        <button id="btn-replay" class="btn-glass">Watch Surprise Again 🔄</button>
+
+    </div>
+</section>
+    <!-- 🟡 GLOBAL FOOTER WITH CONTACT BUTTON 🟡 -->
+    <footer class="global-footer">
+        <div class="footer-content">
+            <span>Designed & Developed by <span class="owner-name">RABI ULLAH</span></span>
+        </div>
+    </footer>
+    <!-- 🟡 SCRIPT LINK (Ye line body tag band hone se pehle honi chahiye) 🟡 -->
+    <script src="script.js"></script>
+</body>
+</html>
